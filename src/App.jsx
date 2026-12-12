@@ -2,7 +2,7 @@ import { useState, useEffect } from "react";
 import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 import { useForm, ValidationError } from "@formspree/react";
 
-const FORM_ID = import.meta.env.VITE_FORMSPREE_FORM_ID || "YOUR_FORM_ID";
+const FORM_ID = import.meta.env.VITE_FORMSPREE_FORM_ID || "xljnjqkp";
 
 const SOCIALS = [
   { id: "tiktok", name: "TikTok", handle: "@gabbytoonz_1", stat: "60.6K+ Followers", cta: "Follow for daily toon shorts", url: "https://www.tiktok.com/@gabbytoonz_1", color: "#EF4444" },
@@ -205,7 +205,7 @@ function Socials() {
           </li>
         ))}
         <li className="sm:col-span-2 lg:col-span-4">
-          <a href="https://wa.me/" target="_blank" rel="noreferrer" className="flex items-center justify-between rounded-3xl border-4 border-white bg-emerald-500 px-6 py-4 font-extrabold text-black pop" style={{ "--c": "#F59E0B" }}>
+          <a href="https://wa.me/@gabbytoonz" target="_blank" rel="noreferrer" className="flex items-center justify-between rounded-3xl border-4 border-white bg-emerald-500 px-6 py-4 font-extrabold text-black pop" style={{ "--c": "#F59E0B" }}>
             <span>WhatsApp Direct: open for commissions</span><span aria-hidden="true">💬</span></a>
         </li>
       </ul>
