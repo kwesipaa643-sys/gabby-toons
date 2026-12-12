@@ -8,7 +8,7 @@ const SOCIALS = [
   { id: "tiktok", name: "TikTok", handle: "@gabbytoonz_1", stat: "60.6K+ Followers", cta: "Follow for daily toon shorts", url: "https://www.tiktok.com/@gabbytoonz_1", color: "#EF4444" },
   { id: "youtube", name: "YouTube", handle: "@gabbytoonzofficial", stat: "780+ Subscribers", cta: "Subscribe for full animated episodes", url: "https://www.youtube.com/@gabbytoonzofficial", color: "#F59E0B" },
   { id: "instagram", name: "Instagram", handle: "@gabbytoonz_", stat: "13.8K+ Followers", cta: "Behind-the-scenes & artwork", url: "https://www.instagram.com/gabbytoonz_", color: "#8B5CF6" },
-  { id: "facebook", name: "Facebook", handle: "Gabby Toonz", stat: "Digital Creator", cta: "Catch updates and drops", url: "https://www.facebook.com/Gabby Toonz", color: "#6366F1" },
+  { id: "facebook", name: "Facebook", handle: "Gabby Toonz", stat: "Digital Creator", cta: "Catch updates and drops", url: "https://www.facebook.com/GabbyToonz", color: "#6366F1" },
 ];
 
 const WORK = [
@@ -205,7 +205,7 @@ function Socials() {
           </li>
         ))}
         <li className="sm:col-span-2 lg:col-span-4">
-          <a href="https://wa.me/@gabbytoonz" target="_blank" rel="noreferrer" className="flex items-center justify-between rounded-3xl border-4 border-white bg-emerald-500 px-6 py-4 font-extrabold text-black pop" style={{ "--c": "#F59E0B" }}>
+          <a href="https://wa.me/@gabbytoonz_" target="_blank" rel="noreferrer" className="flex items-center justify-between rounded-3xl border-4 border-white bg-emerald-500 px-6 py-4 font-extrabold text-black pop" style={{ "--c": "#F59E0B" }}>
             <span>WhatsApp Direct: open for commissions</span><span aria-hidden="true">💬</span></a>
         </li>
       </ul>
