@@ -1,1 +1,38 @@
 @import "tailwindcss";
+
+/* Theme tokens. Dark is the base; light overrides via data-theme="light" on <html>. */
+:root {
+  color-scheme: dark;
+  --paper: #0a0b10;
+  --paper2: #11131e;
+  --ink: #ffffff;
+  --accent: #fbbf24;
+  --handle-mix: 0%;
+  --s1: #f59e0b;
+  --s2: #ef4444;
+  --s3: #8b5cf6;
+}
+:root[data-theme="light"] {
+  color-scheme: light;
+  --paper: #faf8ff;
+  --paper2: #eee9ff;
+  --ink: #17122e;
+  --accent: #b45309;
+  --handle-mix: 45%;
+  --s1: #d97706;
+  --s2: #dc2626;
+  --s3: #7c3aed;
+}
+
+@theme inline {
+  --color-paper: var(--paper);
+  --color-paper2: var(--paper2);
+  --color-ink: var(--ink);
+  --color-accent: var(--accent);
+}
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  transition: background-color 0.25s ease, color 0.25s ease;
+}

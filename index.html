@@ -3,9 +3,22 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/jpeg" href="/avatar.jpg" />
     <title>Gabby Toonz | 3D Toon Animation &amp; Portfolio</title>
+    <script>
+      // Set the theme before first paint so there is no dark/light flash.
+      // Order: saved choice -> device preference -> dark.
+      (function () {
+        var t;
+        try { t = localStorage.getItem("gt-theme"); } catch (e) {}
+        if (t !== "light" && t !== "dark") {
+          t = window.matchMedia && matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+        }
+        document.documentElement.setAttribute("data-theme", t);
+      })();
+    </script>
   </head>
-  <body class="bg-[#0A0B10] text-white">
+  <body class="bg-paper text-ink">
     <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>
   </body>
