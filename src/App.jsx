@@ -18,7 +18,7 @@ const SOCIALS = [
   { id: "tiktok", name: "TikTok", handle: "@gabbytoonz_1", stat: "60.6K+ Followers", cta: "Follow for daily toon shorts", url: "https://www.tiktok.com/@gabbytoonz_1", color: "#EF4444" },
   { id: "youtube", name: "YouTube", handle: "@gabbytoonzofficial", stat: "780+ Subscribers", cta: "Subscribe for full animated episodes", url: YT, color: "#F59E0B" },
   { id: "instagram", name: "Instagram", handle: "@gabbytoonz_", stat: "13.8K+ Followers", cta: "Behind-the-scenes & artwork", url: "https://www.instagram.com/gabbytoonz_", color: "#8B5CF6" },
-  { id: "facebook", name: "Facebook", handle: "Gabby Toonz", stat: "Digital Creator", cta: "Catch updates and drops", url: "https://www.facebook.com/Gabby%20Toonz", color: "#6366F1" },
+  { id: "facebook", name: "Facebook", handle: "Gabby Toonz", stat: "Digital Creator", cta: "Catch updates and drops", url: "https://web.facebook.com/profile.php?id=100087523537724", color: "#6366F1" },
   { id: "pinterest", name: "Pinterest", handle: "@Gabbyart", stat: null, cta: "Art boards & toon inspiration", url: "https://www.pinterest.com/Gabbyart/", color: "#E60023" },
 ];
 
@@ -119,8 +119,8 @@ function Hero() {
       <div className="relative">
         <p className="mb-3 inline-block rounded-full border-2 border-accent px-3 py-1 text-sm font-extrabold text-accent">Commissions are open</p>
         <h1 className="f-display shine text-6xl leading-none sm:text-7xl xl:text-8xl">GABBY TOONZ</h1>
-        <p className="mt-3 text-xl font-extrabold text-ink">Bringing Stories to Life with Playful 3D Toon Animation</p>
-        <p className="mt-3 max-w-xl text-ink/70">3D Animator & Content Creator crafting viral animated stories, relatable toon shorts, and custom commissions.</p>
+        <p className="mt-3 text-xl font-extrabold text-ink">Bringing Stories to Life with Playful 2D/3D Toon Animation</p>
+        <p className="mt-3 max-w-xl text-ink/70">2D/3D Animator & Content Creator crafting viral animated stories, flyers, relatable toon shorts, and custom commissions.</p>
         <ul className="mt-6 grid grid-cols-2 gap-3 sm:max-w-md">
           {SOCIALS.filter((s) => s.stat).map((s) => (
             <li key={s.id} className="rounded-2xl border-2 bg-ink/5 p-3" style={{ borderColor: s.color }}>
