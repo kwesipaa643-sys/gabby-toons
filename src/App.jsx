@@ -14,6 +14,9 @@ const AVATAR = "/avatar.jpg"; // small round logo (public/avatar.jpg)
 // To point a card at one exact video, replace its url with https://youtu.be/VIDEO_ID
 const yt = (title) => `${YT}/search?query=${encodeURIComponent(title)}`;
 
+// Pulls the video ID out of a YouTube link so thumbnails come from the url automatically.
+const ytId = (u) => u?.match(/(?:shorts\/|youtu\.be\/|[?&]v=|embed\/)([\w-]{11})/)?.[1] || null;
+
 const SOCIALS = [
   { id: "tiktok", name: "TikTok", handle: "@gabbytoonz_1", stat: "60.6K+ Followers", cta: "Follow for daily toon shorts", url: "https://www.tiktok.com/@gabbytoonz_1", color: "#EF4444" },
   { id: "youtube", name: "YouTube", handle: "@gabbytoonzofficial", stat: "780+ Subscribers", cta: "Subscribe for full animated episodes", url: YT, color: "#F59E0B" },
@@ -157,10 +160,29 @@ function Hero() {
   );
 }
 
+function Thumb({ id, short }) {
+  const [src, setSrc] = useState(`https://i.ytimg.com/vi/${id}/maxresdefault.jpg`);
+  const [failed, setFailed] = useState(false);
+  if (failed) return null; // falls back to the colored gradient behind it
+  const onError = () => (src.includes("maxresdefault") ? setSrc(`https://i.ytimg.com/vi/${id}/hqdefault.jpg`) : setFailed(true));
+  return short ? (
+    <>
+      {/* blurred, zoomed copy fills the wide card; the sharp vertical frame sits on top */}
+      <img src={src} alt="" aria-hidden="true" onError={onError} className="absolute inset-0 h-full w-full scale-[3.2] object-cover opacity-80 blur-2xl" />
+      <div className="absolute inset-0 bg-black/30" />
+      <img src={src} alt="" loading="lazy" onError={onError} className="absolute left-1/2 top-0 h-full max-w-none -translate-x-1/2" />
+    </>
+  ) : (
+    <img src={src} alt="" loading="lazy" onError={onError} className="absolute inset-0 h-full w-full object-cover" />
+  );
+}
+
 function WorkCard({ w }) {
+  const id = ytId(w.url);
   const inner = (
     <>
       <div className="relative aspect-video overflow-hidden rounded-3xl border-4 border-ink pop transition group-hover:-translate-y-1" style={{ "--c": `hsl(${w.hue} 90% 60%)`, background: `linear-gradient(135deg,hsl(${w.hue} 70% 35%),#11131E)` }}>
+        {id && <Thumb id={id} short={/\/shorts\//.test(w.url)} />}
         <div className="absolute inset-0 opacity-0 transition group-hover:opacity-100" style={{ background: "repeating-linear-gradient(90deg,rgba(255,255,255,.08) 0 8px,transparent 8px 16px)" }} />
         <span className="absolute inset-0 grid place-items-center"><span className="grid h-14 w-14 place-items-center rounded-full bg-white text-black transition group-hover:scale-125 group-hover:bg-amber-400"><Icon d={PLAY} className="w-7 h-7" /></span></span>
         <span className="absolute left-3 top-3 rounded-full bg-black/60 px-2.5 py-0.5 text-xs font-extrabold text-white">{w.views}</span>
